@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{% block meta_description %}Keesha Mortgage Vault{% endblock %}">
+    <title>{% block title %}Keesha Mortgage Vault{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  </head>
+  <body class="min-h-screen bg-slate-50 text-ink antialiased">
+    <header class="border-b border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <a class="text-lg font-bold tracking-tight text-ink" href="{% url 'public:home' %}">
+          Keesha <span class="text-brand">Mortgage Vault</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <ul class="flex items-center gap-6 text-sm font-medium text-slate-600">
+            <li><a class="transition hover:text-brand" href="{% url 'public:home' %}">Home</a></li>
+            <li><a class="transition hover:text-brand" href="{% url 'public:home' %}#mortgage-options">Mortgage options</a></li>
+            <li><a class="transition hover:text-brand" href="{% url 'public:home' %}#about">About</a></li>
+            <li><a class="rounded-md bg-brand px-4 py-2 text-white transition hover:bg-brand-dark" href="{% url 'public:home' %}#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
