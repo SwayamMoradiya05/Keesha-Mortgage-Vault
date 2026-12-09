@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Free Mortgage Guides | Keesha Mortgage Vault{% endblock %}
+{% block meta_description %}Practical, jargon-free mortgage guides for first-time buyers and remortgagers.{% endblock %}
+
+{% block content %}
+  <section class="guides-hero overflow-hidden bg-ink text-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-[1.2fr_0.8fr]">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-teal-200">The Keesha guides library</p>
+        <h1 class="mt-5 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
+          Good decisions start with a clearer picture.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-200">
+          Straightforward, practical guides to help you understand your next mortgage move — without getting lost in the jargon.
+        </p>
+        <a class="mt-8 inline-flex rounded-lg bg-white px-5 py-3 font-semibold text-ink transition hover:bg-teal-50" href="#library">
+          Explore the guides
+        </a>
+      </div>
+      <div class="guide-hero-art hidden items-center justify-center lg:flex" aria-hidden="true">
+        <div class="guide-book guide-book-back"></div>
+        <div class="guide-book guide-book-front">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-100">Keesha Mortgage Vault</span>
+          <span class="mt-8 block text-3xl font-bold leading-tight">Your next move, made clearer.</span>
+          <span class="mt-auto block text-sm text-teal-100">A practical guide to confident decisions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="library" class="bg-slate-50">
+    <div class="mx-auto max-w-7xl px-6 py-16 sm:py-20">
+      <div class="max-w-2xl">
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-brand">Free resources</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Choose the guide for your next chapter</h2>
+        <p class="mt-4 leading-7 text-slate-600">Pick a guide to open the request form. We’ll only ask for your name and email.</p>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <article class="guide-card flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+          <div class="flex items-center justify-between gap-4">
+            <span class="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">Buying your first home</span>
+            <span class="text-sm font-medium text-slate-500">Free guide</span>
+          </div>
+          <div class="guide-cover guide-cover-buyer mt-7" aria-hidden="true">
+            <span class="text-xs font-bold uppercase tracking-[0.16em]">The homebuyer’s handbook</span>
+            <span class="mt-5 block max-w-xs text-2xl font-bold leading-tight sm:text-3xl">The Ultimate First-Time Buyer Roadmap</span>
+            <span class="mt-4 block text-sm text-white/80">From first plans to getting the keys</span>
+          </div>
+          <h3 class="mt-7 text-2xl font-bold tracking-tight text-ink">The Ultimate First-Time Buyer Roadmap</h3>
+          <p class="mt-3 leading-7 text-slate-600">A step-by-step overview of the homebuying journey, from getting mortgage-ready to understanding what happens at offer stage.</p>
+          <ul class="mt-5 space-y-2 text-sm text-slate-600">
+            <li class="flex gap-2"><span class="text-brand" aria-hidden="true">✓</span> Get to grips with deposits and affordability</li>
+            <li class="flex gap-2"><span class="text-brand" aria-hidden="true">✓</span> Know what to expect at each stage</li>
+            <li class="flex gap-2"><span class="text-brand" aria-hidden="true">✓</span> Feel more prepared for the questions to ask</li>
+          </ul>
+          <button class="mt-8 inline-flex w-full items-center justify-center rounded-lg bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark sm:w-auto"
+            type="button" data-guide="first-time-buyer" data-guide-title="The Ultimate First-Time Buyer Roadmap">
+            Get the free guide <span class="ml-2" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <article class="guide-card flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+          <div class="flex items-center justify-between gap-4">
+            <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">Reviewing your mortgage</span>
+            <span class="text-sm font-medium text-slate-500">Free guide</span>
+          </div>
+          <div class="guide-cover guide-cover-remortgage mt-7" aria-hidden="true">
+            <span class="text-xs font-bold uppercase tracking-[0.16em]">The mortgage review</span>
+            <span class="mt-5 block max-w-xs text-2xl font-bold leading-tight sm:text-3xl">The Smart Remortgager’s Guide</span>
+            <span class="mt-4 block text-sm text-white/80">Make your next rate review count</span>
+          </div>
+          <h3 class="mt-7 text-2xl font-bold tracking-tight text-ink">The Smart Remortgager’s Guide</h3>
+          <p class="mt-3 leading-7 text-slate-600">A helpful starting point for reviewing your current deal, comparing options and planning ahead for your next rate.</p>
+          <ul class="mt-5 space-y-2 text-sm text-slate-600">
+            <li class="flex gap-2"><span class="text-brand" aria-hidden="true">✓</span> Understand when to start reviewing your deal</li>
+            <li class="flex gap-2"><span class="text-brand" aria-hidden="true">✓</span> Compare common remortgage considerations</li>
+            <li class="flex gap-2"><span class="text-brand" aria-hidden="true">✓</span> Prepare for a more informed conversation</li>
+          </ul>
+          <button class="mt-8 inline-flex w-full items-center justify-center rounded-lg bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark sm:w-auto"
+            type="button" data-guide="remortgager" data-guide-title="The Smart Remortgager's Guide">
+            Get the free guide <span class="ml-2" aria-hidden="true">→</span>
+          </button>
+        </article>
+      </div>
+      <p class="mt-8 max-w-3xl text-sm leading-6 text-slate-500">
+        These guides are general information, not personal mortgage advice. Your options depend on your circumstances.
+      </p>
+    </div>
+  </section>
+
+  <dialog id="guide-capture" class="guide-dialog w-[calc(100%-2rem)] max-w-lg rounded-2xl p-0 shadow-2xl" aria-labelledby="capture-title">
+    <div class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-wider text-brand">A useful read, on us</p>
+          <h2 id="capture-title" class="mt-2 text-2xl font-bold tracking-tight text-ink">Get your free guide</h2>
+          <p id="capture-guide-title" class="mt-2 text-slate-600"></p>
+        </div>
+        <button type="button" class="rounded-full p-2 text-slate-500 transition hover:bg-slate-100 hover:text-ink" aria-label="Close form" data-close-dialog>✕</button>
+      </div>
+      <form method="post" class="mt-7 space-y-5">
+        {% csrf_token %}
+        <input type="hidden" name="guide" id="id_guide" value="{{ form.guide.value|default:'' }}">
+        {% if form.non_field_errors %}
+          <div class="rounded-lg bg-red-50 p-3 text-sm text-red-700">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div>
+          <label for="id_first_name" class="font-semibold text-ink">First name</label>
+          {{ form.first_name }}
+          {% for error in form.first_name.errors %}<p class="mt-1 text-sm text-red-700">{{ error }}</p>{% endfor %}
+        </div>
+        <div>
+          <label for="id_email" class="font-semibold text-ink">Email address</label>
+          {{ form.email }}
+          {% for error in form.email.errors %}<p class="mt-1 text-sm text-red-700">{{ error }}</p>{% endfor %}
+        </div>
+        {% for error in form.guide.errors %}<p class="text-sm text-red-700">{{ error }}</p>{% endfor %}
+        <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark">
+          Request this guide
+        </button>
+        <p class="text-center text-xs leading-5 text-slate-500">Your details will be used to respond to this guide request.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const dialog = document.getElementById('guide-capture');
+      const guideInput = document.getElementById('id_guide');
+      const guideTitle = document.getElementById('capture-guide-title');
+      const firstNameInput = document.getElementById('id_first_name');
+
+      document.querySelectorAll('[data-guide]').forEach((button) => {
+        button.addEventListener('click', () => {
+          guideInput.value = button.dataset.guide;
+          guideTitle.textContent = button.dataset.guideTitle;
+          dialog.showModal();
+          firstNameInput.focus();
+        });
+      });
+
+      document.querySelector('[data-close-dialog]').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      {% if open_capture_modal %}
+        const selectedGuide = Array.from(document.querySelectorAll('[data-guide]'))
+          .find((button) => button.dataset.guide === guideInput.value);
+        if (selectedGuide) guideTitle.textContent = selectedGuide.dataset.guideTitle;
+        dialog.showModal();
+      {% endif %}
+    })();
+  </script>
+{% endblock %}

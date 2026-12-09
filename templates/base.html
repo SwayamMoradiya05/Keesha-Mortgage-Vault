@@ -18,6 +18,7 @@
           <ul class="flex items-center gap-6 text-sm font-medium text-slate-600">
             <li><a class="transition hover:text-brand" href="{% url 'public:home' %}">Home</a></li>
             <li><a class="transition hover:text-brand" href="{% url 'public:home' %}#mortgage-options">Mortgage options</a></li>
+            <li><a class="transition hover:text-brand" href="{% url 'public:guides' %}">Guides</a></li>
             <li><a class="transition hover:text-brand" href="{% url 'public:home' %}#about">About</a></li>
             <li><a class="rounded-md bg-brand px-4 py-2 text-white transition hover:bg-brand-dark" href="{% url 'public:home' %}#contact">Contact</a></li>
           </ul>
@@ -25,6 +26,13 @@
       </div>
     </header>
     <main>
+      {% if messages %}
+        <div class="mx-auto max-w-7xl px-6 pt-6" aria-live="polite">
+          {% for message in messages %}
+            <p class="rounded-xl border border-teal-200 bg-teal-50 px-5 py-4 font-medium text-teal-900">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
       {% block content %}{% endblock %}
     </main>
   </body>
