@@ -1,0 +1,42 @@
+<aside class="auth-promo">
+  <a class="auth-promo-brand" href="{% url 'public:home' %}" aria-label="Keesha Mortgage Vault home">
+    <span class="auth-brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M5 14.5 16 5l11 9.5V27H5V14.5Z" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 27v-8h8v8M10 14h.01M16 14h.01M22 14h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span>Keesha <span>Mortgage Vault</span></span>
+  </a>
+
+  <div class="auth-promo-copy">
+    <span class="auth-eyebrow">YOUR HOME JOURNEY, IN ONE PLACE</span>
+    {% if register_mode %}
+      <h2>Make room for what’s next.</h2>
+      <p>Create your secure account and keep your mortgage journey moving with confidence.</p>
+    {% else %}
+      <h2>A little closer to feeling at home.</h2>
+      <p>Your mortgage journey, documents, and next steps — all in one secure place.</p>
+    {% endif %}
+  </div>
+
+  <div class="auth-illustration" aria-label="Illustration of a home and a secure client account" role="img">
+    <div class="auth-orbit auth-orbit-one"></div>
+    <div class="auth-orbit auth-orbit-two"></div>
+    <div class="auth-house">
+      <svg viewBox="0 0 250 190" fill="none" aria-hidden="true">
+        <path d="m25 91 100-72 100 72" stroke="#E8C987" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M47 82v88h156V82" fill="#F8F5EC" stroke="#F8F5EC" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M104 170v-54a21 21 0 0 1 42 0v54" fill="#F2E6D8"/>
+        <path d="M68 111h19v23H68zM164 111h19v23h-19z" fill="#E8D8C6"/>
+        <path d="M70 111v23M164 111v23" stroke="#F8F5EC" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="auth-float-card">
+      <span class="auth-float-icon" aria-hidden="true">✓</span>
+      <span><strong>All in one place</strong><small>Your next steps, made clearer</small></span>
+    </div>
+  </div>
+
+  <p class="auth-promo-foot">A clearer path to your next home.</p>
+</aside>

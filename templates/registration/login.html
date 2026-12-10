@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in | Keesha Mortgage Vault{% endblock %}
+{% block meta_description %}Sign in to your secure Keesha Mortgage Vault client account.{% endblock %}
+{% block header %}
+  <header class="auth-header">
+    <a class="auth-header-brand" href="{% url 'public:home' %}">Keesha <span>Mortgage Vault</span></a>
+    <a class="auth-header-link" href="{% url 'public:home' %}">Back to website <span aria-hidden="true">↗</span></a>
+  </header>
+{% endblock %}
+
+{% block content %}
+  <section class="auth-page">
+    <div class="auth-layout">
+      {% include "registration/_auth_promo.html" %}
+      <div class="auth-panel">
+        <div class="auth-panel-inner">
+          <div class="auth-mobile-brand">
+            <span class="auth-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M5 14.5 16 5l11 9.5V27H5V14.5Z" stroke="currentColor" stroke-width="2"/><path d="M12 27v-8h8v8M10 14h.01M16 14h.01M22 14h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span>Keesha <span>Mortgage Vault</span></span>
+          </div>
+          <div class="auth-heading">
+            <span class="auth-eyebrow auth-eyebrow-light">CLIENT PORTAL</span>
+            <h1>Welcome back</h1>
+            <p>Sign in to pick up where you left off.</p>
+          </div>
+
+          <form method="post" class="auth-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+              <div class="auth-error" role="alert">
+                <span aria-hidden="true">!</span>
+                <div>{{ form.non_field_errors }}</div>
+              </div>
+            {% endif %}
+            <div class="auth-field">
+              <label for="{{ form.username.id_for_label }}">Email address</label>
+              {{ form.username }}
+              {% for error in form.username.errors %}<p class="auth-field-error">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="auth-field">
+              <div class="auth-label-row">
+                <label for="{{ form.password.id_for_label }}">Password</label>
+                <a class="auth-inline-link" href="{% url 'portal:password_reset' %}">Forgot password?</a>
+              </div>
+              <div class="auth-password-wrap">
+                <input class="auth-input" type="password" name="password" id="{{ form.password.id_for_label }}"
+                  autocomplete="current-password" placeholder="Enter your password" required>
+                <button class="auth-password-toggle" type="button" aria-label="Show password" aria-pressed="false" data-password-toggle>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+                </button>
+              </div>
+              {% for error in form.password.errors %}<p class="auth-field-error">{{ error }}</p>{% endfor %}
+            </div>
+            <label class="auth-remember">
+              <input type="checkbox" name="remember_me" value="on">
+              <span class="auth-checkbox" aria-hidden="true"></span>
+              <span>Keep me signed in</span>
+            </label>
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            <button type="submit" class="auth-submit">
+              Sign in securely <span aria-hidden="true">→</span>
+            </button>
+            <p class="auth-switch">New to the client portal? <a href="{% url 'portal:register' %}">Create an account</a></p>
+          </form>
+
+          <div class="auth-security-note">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 3.5 5v4.7c0 3.8 2.7 6.7 6.5 7.8 3.8-1.1 6.5-4 6.5-7.8V5L10 2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.5 9.8 1.7 1.7 3.5-3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Your information is protected with secure sign-in.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const input = button.parentElement.querySelector('input');
+        const visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        button.setAttribute('aria-pressed', String(visible));
+        button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+      });
+    });
+  </script>
+{% endblock %}

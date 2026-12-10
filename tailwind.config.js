@@ -8,11 +8,11 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#0f766e",
-          dark: "#115e59",
-          light: "#ccfbf1",
+          DEFAULT: "#ad563d",
+          dark: "#873f2d",
+          light: "#f6e5dc",
         },
-        ink: "#172033",
+        ink: "#292b32",
       },
     },
   },

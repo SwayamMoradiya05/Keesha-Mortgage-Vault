@@ -1,35 +1,132 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Home | Keesha Mortgage Vault{% endblock %}
-{% block meta_description %}Explore the Keesha Mortgage Vault public website.{% endblock %}
+{% block title %}Keesha Mortgage Vault | A clearer path to your next home{% endblock %}
+{% block meta_description %}Explore clear, practical mortgage information and resources to help you plan your next home move.{% endblock %}
 
 {% block content %}
-  <section class="bg-white">
-    <div class="mx-auto max-w-7xl px-6 py-20 sm:py-28">
-      <p class="font-semibold uppercase tracking-widest text-brand">Keesha Mortgage Vault</p>
-      <h1 class="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-ink sm:text-6xl">
-        A clearer path to your next home.
-      </h1>
-      <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-        Welcome. Explore the information and resources available as you plan your next steps.
-      </p>
-      <a class="mt-8 inline-flex rounded-md bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark" href="#mortgage-options">
-        Explore mortgage options
-      </a>
+  <section class="home-hero">
+    <img class="home-hero-background" src="{% static 'images/home-hero.jpg' %}" alt="" aria-hidden="true">
+    <div class="home-hero-inner">
+      <div class="home-hero-copy">
+        <p class="home-eyebrow"><span></span> MORTGAGES, MADE CLEARER</p>
+        <h1>Your next chapter<br>starts with a <em>plan.</em></h1>
+        <p class="home-hero-description">
+          Whether you’re buying your first home or reviewing your mortgage, make sense of the journey one step at a time.
+        </p>
+        <div class="home-hero-actions">
+          <a class="home-button home-button-primary" href="#mortgage-options">Explore your options <span aria-hidden="true">→</span></a>
+          <a class="home-button home-button-secondary" href="{% url 'public:guides' %}">Browse free guides</a>
+        </div>
+        <div class="home-hero-note">
+          <span class="home-note-mark" aria-hidden="true">✓</span>
+          <span>Clear information. Thoughtful guidance. Your pace.</span>
+        </div>
+      </div>
+
+      <div class="home-hero-art">
+        <div class="home-art-label"><span></span> YOUR HOME JOURNEY</div>
+        <div class="home-art-checklist">
+          <div class="home-checklist-top">
+            <span class="home-checklist-icon" aria-hidden="true">⌂</span>
+            <span><strong>Your home plan</strong><small>One step at a time</small></span>
+            <span class="home-checklist-menu" aria-hidden="true">···</span>
+          </div>
+          <div class="home-checklist-progress"><span></span></div>
+          <div class="home-checklist-row"><span class="home-check home-check-done">✓</span><span>Understand your options</span></div>
+          <div class="home-checklist-row"><span class="home-check">2</span><span>Explore what comes next</span></div>
+          <div class="home-checklist-row home-checklist-muted"><span class="home-check">3</span><span>Take your next step</span></div>
+        </div>
+        <span class="home-art-stamp">MADE FOR<br>REAL LIFE</span>
+      </div>
+    </div>
+    <a class="home-scroll-cue" href="#mortgage-options"><span></span> SCROLL TO EXPLORE</a>
+  </section>
+
+  <section id="mortgage-options" class="home-options-section">
+    <div class="home-section-inner">
+      <div class="home-section-heading">
+        <div>
+          <p class="home-eyebrow"><span></span> FIND YOUR STARTING POINT</p>
+          <h2>Every home journey<br>is a little different.</h2>
+        </div>
+        <p>Start with the questions that matter to you. We’ve gathered straightforward information to help you understand what may come next.</p>
+      </div>
+      <div class="home-path-grid">
+        <article class="home-path-card home-path-card-featured home-path-card-first-home">
+          <span class="home-path-number">01 / BUYING</span>
+          <span class="home-path-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="m5 18 15-12 15 12M9 16v18h22V16M16 34V23h8v11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 20h.01M26 20h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Buying your first home</h3>
+          <p>Get familiar with deposits, affordability and the key stages between saving and getting the keys.</p>
+          <a href="{% url 'public:guides' %}">Explore the buyer’s guide <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="home-path-card home-path-card-moving">
+          <span class="home-path-number">02 / MOVING</span>
+          <span class="home-path-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M7 17h26v17H7zM12 17V9h16v8M15 25h10M20 21v8M5 34h30" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m11 10 3-3M29 10l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Moving home</h3>
+          <p>Understand the practical considerations when your home, plans or circumstances are changing.</p>
+          <a href="{% url 'portal:login' %}">Visit your client portal <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="home-path-card home-path-card-review">
+          <span class="home-path-number">03 / REVIEWING</span>
+          <span class="home-path-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M32 17a13 13 0 1 0 1 7M32 7v10H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 13v8l5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Reviewing your mortgage</h3>
+          <p>Learn when to start looking at your current deal and what to consider before your rate changes.</p>
+          <a href="{% url 'public:guides' %}">Read the remortgage guide <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="home-disclaimer">Your mortgage options depend on your individual circumstances. The information here is a general starting point, not personal mortgage advice.</p>
     </div>
   </section>
-  <section id="mortgage-options" class="mx-auto max-w-7xl px-6 py-16">
-    <h2 class="text-2xl font-bold text-ink">Mortgage options</h2>
-    <p class="mt-3 max-w-2xl leading-7 text-slate-600">Information about mortgage options will be available here.</p>
-  </section>
-  <section id="about" class="bg-white">
-    <div class="mx-auto max-w-7xl px-6 py-16">
-      <h2 class="text-2xl font-bold text-ink">About</h2>
-      <p class="mt-3 max-w-2xl leading-7 text-slate-600">Learn more about Keesha Mortgage Vault.</p>
+
+  <section class="home-steps-section">
+    <div class="home-section-inner home-steps-inner">
+      <div class="home-steps-intro">
+        <p class="home-eyebrow home-eyebrow-light"><span></span> A MORE HUMAN WAY FORWARD</p>
+        <h2>Big decisions.<br>Smaller steps.</h2>
+        <p>You don’t need to have everything figured out today. Start with what you know and take it from there.</p>
+        <a class="home-text-link" href="{% url 'public:guides' %}">Find a guide to get started <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="home-steps-list">
+        <li><span>01</span><div><h3>Get the lay of the land</h3><p>Learn the language, stages and questions worth asking.</p></div></li>
+        <li><span>02</span><div><h3>Explore your options</h3><p>Use clear resources to think through the path that fits.</p></div></li>
+        <li><span>03</span><div><h3>Move at your pace</h3><p>Come back when you’re ready for the next part of your journey.</p></div></li>
+      </ol>
     </div>
   </section>
-  <section id="contact" class="mx-auto max-w-7xl px-6 py-16">
-    <h2 class="text-2xl font-bold text-ink">Contact</h2>
-    <p class="mt-3 max-w-2xl leading-7 text-slate-600">Contact information will be added here.</p>
+
+  <section id="about" class="home-about-section">
+    <div class="home-section-inner home-about-inner">
+      <div class="home-about-mark" aria-hidden="true">
+        <svg viewBox="0 0 110 110" fill="none"><path d="m17 53 38-31 38 31M27 48v41h56V48" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 89V64a10 10 0 0 1 20 0v25M40 53h.01M70 53h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="55" cy="55" r="51" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/></svg>
+      </div>
+      <div>
+        <p class="home-eyebrow"><span></span> ABOUT KEESHA</p>
+        <h2>Clarity first.<br>Because it’s your home.</h2>
+        <p class="home-about-copy">Mortgage decisions can feel like a lot. Keesha Mortgage Vault brings useful information and practical resources together, so you can feel more prepared for the conversations and choices ahead.</p>
+        <a class="home-button home-button-outline" href="{% url 'public:guides' %}">See our free resources <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="home-cta-section">
+    <div class="home-cta-card">
+      <div>
+        <p class="home-eyebrow home-eyebrow-light"><span></span> YOUR NEXT STEP</p>
+        <h2>Whenever you’re ready,<br>we’re here to help you begin.</h2>
+        <p>Explore the guides or sign in to your client portal to continue your journey.</p>
+      </div>
+      <div class="home-cta-actions">
+        <a class="home-button home-button-cream" href="{% url 'public:guides' %}">Explore the guides <span aria-hidden="true">→</span></a>
+        <a class="home-cta-login" href="{% url 'portal:login' %}">Already a client? Sign in</a>
+      </div>
+      <span class="home-cta-decoration" aria-hidden="true">K</span>
+    </div>
   </section>
 {% endblock %}

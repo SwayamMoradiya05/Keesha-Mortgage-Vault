@@ -8,32 +8,94 @@
     <title>{% block title %}Keesha Mortgage Vault{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
   </head>
-  <body class="min-h-screen bg-slate-50 text-ink antialiased">
-    <header class="border-b border-slate-200 bg-white">
-      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a class="text-lg font-bold tracking-tight text-ink" href="{% url 'public:home' %}">
-          Keesha <span class="text-brand">Mortgage Vault</span>
-        </a>
-        <nav aria-label="Main navigation">
-          <ul class="flex items-center gap-6 text-sm font-medium text-slate-600">
-            <li><a class="transition hover:text-brand" href="{% url 'public:home' %}">Home</a></li>
-            <li><a class="transition hover:text-brand" href="{% url 'public:home' %}#mortgage-options">Mortgage options</a></li>
-            <li><a class="transition hover:text-brand" href="{% url 'public:guides' %}">Guides</a></li>
-            <li><a class="transition hover:text-brand" href="{% url 'public:home' %}#about">About</a></li>
-            <li><a class="rounded-md bg-brand px-4 py-2 text-white transition hover:bg-brand-dark" href="{% url 'public:home' %}#contact">Contact</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+  <body class="site-body min-h-screen antialiased">
+    {% block header %}
+      <header class="site-header">
+        <div class="site-header-inner">
+          <a class="site-brand" href="{% url 'public:home' %}">
+            <span class="site-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M5 14.5 16 5l11 9.5V27H5V14.5Z" stroke="currentColor" stroke-width="2"/><path d="M12 27v-8h8v8M10 14h.01M16 14h.01M22 14h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span>Keesha <span>Mortgage Vault</span></span>
+          </a>
+          <nav class="site-nav" aria-label="Main navigation">
+            <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+              Menu <span aria-hidden="true">☰</span>
+            </button>
+            <ul id="site-menu">
+              <li><a class="site-nav-link" href="{% url 'public:home' %}">Home</a></li>
+              <li><a class="site-nav-link" href="{% url 'public:home' %}#mortgage-options">Mortgage options</a></li>
+              <li><a class="site-nav-link" href="{% url 'public:guides' %}">Guides</a></li>
+              <li><a class="site-nav-link" href="{% url 'public:home' %}#about">About</a></li>
+              {% if user.is_authenticated %}
+                <li>
+                  <form method="post" action="{% url 'portal:logout' %}">
+                    {% csrf_token %}
+                    <button class="site-nav-link site-nav-button" type="submit">Sign out</button>
+                  </form>
+                </li>
+              {% else %}
+                <li><a class="site-nav-link" href="{% url 'portal:login' %}">Login</a></li>
+              {% endif %}
+              <li>
+                {% if user.is_authenticated %}
+                  <a class="site-nav-cta" href="{% url 'portal:dashboard' %}">Client portal <span aria-hidden="true">→</span></a>
+                {% else %}
+                  <a class="site-nav-cta" href="{% url 'portal:register' %}">Register <span aria-hidden="true">→</span></a>
+                {% endif %}
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+    {% endblock %}
     <main>
       {% if messages %}
         <div class="mx-auto max-w-7xl px-6 pt-6" aria-live="polite">
           {% for message in messages %}
-            <p class="rounded-xl border border-teal-200 bg-teal-50 px-5 py-4 font-medium text-teal-900">{{ message }}</p>
+            <p class="site-alert">{{ message }}</p>
           {% endfor %}
         </div>
       {% endif %}
       {% block content %}{% endblock %}
     </main>
+    {% block footer %}
+      <footer class="site-footer">
+        <div class="site-footer-inner">
+          <a class="site-footer-brand" href="{% url 'public:home' %}">Keesha <span>Mortgage Vault</span></a>
+          <p>Clear information for your next home chapter.</p>
+          <nav aria-label="Footer navigation">
+            <a href="{% url 'public:home' %}#mortgage-options">Mortgage options</a>
+            <a href="{% url 'public:guides' %}">Guides</a>
+            <a href="{% url 'portal:login' %}">Client sign in</a>
+          </nav>
+          <span class="site-footer-note">Information on this site is general and not personal mortgage advice.</span>
+        </div>
+      </footer>
+    {% endblock %}
+    <script>
+      (() => {
+        const nav = document.querySelector('.site-nav');
+        const toggle = document.querySelector('.site-menu-toggle');
+        if (!nav || !toggle) return;
+
+        const closeMenu = () => {
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        };
+
+        toggle.addEventListener('click', () => {
+          const isOpen = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+        document.addEventListener('click', (event) => {
+          if (!nav.contains(event.target)) closeMenu();
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') closeMenu();
+        });
+      })();
+    </script>
   </body>
 </html>
