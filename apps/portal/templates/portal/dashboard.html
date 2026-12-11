@@ -4,11 +4,113 @@
 {% block meta_description %}Your Keesha Mortgage Vault client portal.{% endblock %}
 
 {% block content %}
-  <section class="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-    <p class="text-sm font-bold uppercase tracking-widest text-brand">Client portal</p>
-    <h1 class="mt-4 text-4xl font-bold tracking-tight text-ink">
-      Welcome{% if user.first_name %}, {{ user.first_name }}{% endif %}
-    </h1>
-    <p class="mt-4 leading-7 text-slate-600">You’re signed in to your Keesha Mortgage Vault account.</p>
+  <section class="vault-page">
+    <div class="vault-shell">
+      <header class="vault-heading">
+        <div>
+          <p class="vault-eyebrow">Client portal</p>
+          <h1>Mortgage document vault</h1>
+          <p>
+            Keep the documents needed for your mortgage application in one secure,
+            organised place.
+          </p>
+        </div>
+        <div class="vault-progress" aria-label="{{ complete_slots }} of {{ total_slots }} document slots complete">
+          <span>{{ complete_slots }} / {{ total_slots }}</span>
+          <small>slots complete</small>
+        </div>
+      </header>
+
+      <div class="vault-layout">
+        <section aria-labelledby="vault-slots-heading">
+          <div class="vault-section-heading">
+            <div>
+              <p class="vault-eyebrow">UK compliance documents</p>
+              <h2 id="vault-slots-heading">Your document slots</h2>
+            </div>
+            <p>PDF, JPG or PNG · 10 MB maximum</p>
+          </div>
+
+          <div class="vault-grid">
+            {% for slot in slot_details %}
+              <article class="vault-slot {% if slot.complete %}vault-slot-complete{% endif %}">
+                <div class="vault-slot-header">
+                  <span class="vault-slot-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                  <span class="vault-status">
+                    {% if slot.complete %}
+                      Complete
+                    {% else %}
+                      {{ slot.documents|length }} of {{ slot.required_count }}
+                    {% endif %}
+                  </span>
+                </div>
+                <h3>{{ slot.label }}</h3>
+                {% if slot.value == 'photo-id' %}
+                  <p>Passport or driving licence</p>
+                {% elif slot.value == 'proof-of-address' %}
+                  <p>A recent utility bill, bank statement or council tax bill</p>
+                {% elif slot.value == 'payslips' %}
+                  <p>Upload your three most recent monthly payslips</p>
+                {% else %}
+                  <p>Your most recent P60 or year-end account statement</p>
+                {% endif %}
+
+                {% if slot.documents %}
+                  <ul class="vault-document-list">
+                    {% for document in slot.documents %}
+                      <li>
+                        <div>
+                          <span class="vault-file-icon" aria-hidden="true">PDF</span>
+                          <span>
+                            <strong>{{ document.original_name }}</strong>
+                            <small>{{ document.file_size|filesizeformat }} · {{ document.uploaded_at|date:"j M Y" }}</small>
+                          </span>
+                        </div>
+                        <span class="vault-document-actions">
+                          <a href="{% url 'portal:download_document' document.id %}" aria-label="Download {{ document.original_name }}">Download</a>
+                          <form method="post" action="{% url 'portal:delete_document' document.id %}">
+                            {% csrf_token %}
+                            <button type="submit" aria-label="Delete {{ document.original_name }}">Delete</button>
+                          </form>
+                        </span>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% else %}
+                  <p class="vault-empty">No documents added yet.</p>
+                {% endif %}
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+
+        <aside class="vault-upload-card" aria-labelledby="upload-heading">
+          <p class="vault-eyebrow">Add a document</p>
+          <h2 id="upload-heading">Upload to your vault</h2>
+          <p>Choose the matching compliance slot and select your file.</p>
+
+          <form method="post" enctype="multipart/form-data" class="vault-upload-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+              <div class="vault-form-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <label for="{{ form.slot.id_for_label }}">Document slot</label>
+            {{ form.slot }}
+            {{ form.slot.errors }}
+
+            <label for="{{ form.file.id_for_label }}">Document file</label>
+            {{ form.file }}
+            {{ form.file.errors }}
+
+            <button type="submit">Upload document <span aria-hidden="true">→</span></button>
+          </form>
+
+          <div class="vault-security-note">
+            <span aria-hidden="true">✓</span>
+            <p><strong>Private to your account</strong>Documents are delivered only through authenticated download links.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
   </section>
 {% endblock %}

@@ -2,6 +2,9 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm, UserCreationForm
 
+from apps.portal.models import MortgageDocument
+from apps.portal.validators import validate_mortgage_document
+
 
 User = get_user_model()
 
@@ -69,3 +72,44 @@ class ClientRegistrationForm(UserCreationForm):
 class ClientPasswordResetForm(PasswordResetForm):
     def clean_email(self):
         return self.cleaned_data['email'].strip().lower()
+
+
+class MortgageDocumentUploadForm(forms.ModelForm):
+    class Meta:
+        model = MortgageDocument
+        fields = ('slot', 'file')
+        widgets = {
+            'slot': forms.Select(attrs={'class': 'vault-form-input'}),
+            'file': forms.FileInput(attrs={
+                'class': 'vault-file-input',
+                'accept': '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png',
+            }),
+        }
+
+    def __init__(self, *args, owner, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.owner = owner
+        self.fields['file'].validators.append(validate_mortgage_document)
+
+    def clean(self):
+        cleaned_data = super().clean()
+        slot = cleaned_data.get('slot')
+
+        if (
+            slot == MortgageDocument.Slot.PAYSLIPS
+            and self.owner.mortgage_documents.filter(slot=slot).count() >= 3
+        ):
+            raise forms.ValidationError(
+                "You can upload up to three payslips in this slot."
+            )
+
+        return cleaned_data
+
+    def save(self, commit=True):
+        document = super().save(commit=False)
+        document.owner = self.owner
+        document.original_name = document.file.name
+        document.file_size = document.file.size
+        if commit:
+            document.save()
+        return document

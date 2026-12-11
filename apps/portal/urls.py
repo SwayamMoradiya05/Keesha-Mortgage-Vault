@@ -12,6 +12,16 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('portal/', views.dashboard, name='dashboard'),
     path(
+        'portal/documents/<int:document_id>/download/',
+        views.download_document,
+        name='download_document',
+    ),
+    path(
+        'portal/documents/<int:document_id>/delete/',
+        views.delete_document,
+        name='delete_document',
+    ),
+    path(
         'password-reset/',
         auth_views.PasswordResetView.as_view(
             form_class=ClientPasswordResetForm,

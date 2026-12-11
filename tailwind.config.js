@@ -4,6 +4,11 @@ module.exports = {
     "./templates/**/*.html",
     "./apps/**/templates/**/*.html",
   ],
+  safelist: [
+    {
+      pattern: /^vault-/,
+    },
+  ],
   theme: {
     extend: {
       colors: {
